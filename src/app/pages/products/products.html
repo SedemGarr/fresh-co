@@ -1,112 +1,138 @@
-<section class="grid bg-gold lg:grid-cols-2">
-  <div class="px-5 lg:pr-12 lg:pl-[max(1.25rem,calc((100vw-75rem)/2))] pt-10 pb-14 lg:py-24">
-    <h1>Three ways to enjoy yoghurt</h1>
-    <p class="mt-5 max-w-[38rem] text-xl leading-normal">
+<section
+  class="band grid items-center gap-10 pt-8 pb-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-24"
+>
+  <div>
+    <h1>
+      <span class="line-rise"><span>Three ways to</span></span
+      >&ngsp;
+      <span class="line-rise"><span style="--i: 1">enjoy yoghurt</span></span>
+    </h1>
+    <p class="enter mt-7 max-w-[32rem] text-xl leading-normal" style="--i: 1">
       A bottle to drink, a tub to share and a cup for one. Every product needs to be kept chilled.
     </p>
   </div>
-  <div class="relative min-h-72 overflow-hidden">
-    <img
-      ngSrc="images/yoghurt-bowl.webp"
-      fill
-      priority
-      sizes="(min-width: 64rem) 50vw, 100vw"
-      alt="A bowl of thick plain yoghurt with a sprig of mint"
-      class="object-cover"
-    />
-  </div>
+  <app-photo
+    name="breakfast-bowl"
+    alt="A bowl of yoghurt with strawberries, blueberries, almonds and granola"
+    priority
+    class="enter aspect-4/3 rounded-[2rem] lg:aspect-square"
+  />
 </section>
 
-<section class="grid md:grid-cols-2" aria-labelledby="drink-name">
-  <div class="flex h-96 items-end justify-center bg-cream pt-10 lg:h-[32rem]">
-    <app-product-art product="drink" class="h-full" />
-  </div>
-  <div class="flex flex-col items-start justify-center px-5 py-12 md:px-12 lg:px-20">
-    <h2 id="drink-name">Cultured yoghurt drink</h2>
-    <p class="mt-3 text-2xl font-black text-brand">250 ml bottle</p>
-    <p class="mt-4 max-w-prose">
-      Cultured dairy you can drink straight from the bottle. It suits a shop fridge, a hotel
-      breakfast or a school lunch.
-    </p>
-    <a
-      routerLink="/trade"
-      [queryParams]="{ product: 'drink' }"
-      fragment="enquiry"
-      class="btn-line mt-7"
-      >Enquire about yoghurt drinks</a
+<section id="drink" class="px-3" aria-labelledby="drink-name">
+  <div class="grid items-center md:grid-cols-2">
+    <div
+      class="flex h-[28rem] items-end justify-center overflow-clip rounded-[2rem] bg-cream pt-12 lg:h-[40rem]"
     >
+      <app-product-art product="drink" class="pack-drift h-full" style="--tilt: -7deg" />
+    </div>
+    <div class="px-3 py-12 md:px-12 lg:px-20">
+      <h2 appReveal id="drink-name">Cultured yoghurt drink</h2>
+      <p appReveal="1" class="mt-3 text-2xl font-black text-brand">250 ml bottle</p>
+      <p appReveal="2" class="mt-4 max-w-prose">
+        Cultured dairy you can drink straight from the bottle. It suits a shop fridge, a hotel
+        breakfast or a school lunch.
+      </p>
+      <a
+        appReveal="3"
+        routerLink="/trade"
+        [queryParams]="{ product: 'drink' }"
+        fragment="enquiry"
+        class="btn-line mt-7"
+        >Enquire about yoghurt drinks</a
+      >
+    </div>
   </div>
 </section>
 
-<section class="grid md:grid-cols-2" aria-labelledby="family-name">
-  <div class="flex h-80 items-end justify-center bg-gold pt-10 md:order-2 lg:h-[32rem]">
-    <app-product-art product="family" class="h-full max-h-80 max-w-[85%]" />
-  </div>
-  <div
-    class="flex flex-col items-start justify-center px-5 py-12 md:pr-12 md:pl-[max(1.25rem,calc((100vw-75rem)/2))]"
-  >
-    <h2 id="family-name">Family yoghurt</h2>
-    <p class="mt-3 text-2xl font-black text-brand">500 ml tub</p>
-    <p class="mt-4 max-w-prose">
-      Twice the size of our drink, for households that share and kitchens that serve by the spoon.
-    </p>
-    <a
-      routerLink="/trade"
-      [queryParams]="{ product: 'family' }"
-      fragment="enquiry"
-      class="btn-line mt-7"
-      >Enquire about family yoghurt</a
+<section id="family" class="mt-3 px-3" aria-labelledby="family-name">
+  <div class="grid items-center md:grid-cols-2">
+    <div
+      class="flex h-96 items-end justify-center overflow-clip rounded-[2rem] bg-gold pt-12 md:order-2 lg:h-[40rem]"
     >
+      <app-product-art product="family" class="pack-drift h-full max-h-96 max-w-[85%]" />
+    </div>
+    <div class="px-3 py-12 md:pr-12 md:pl-[max(0.5rem,calc((100vw-75rem)/2-0.75rem))]">
+      <h2 appReveal id="family-name">Family yoghurt</h2>
+      <p appReveal="1" class="mt-3 text-2xl font-black text-brand">500 ml tub</p>
+      <p appReveal="2" class="mt-4 max-w-prose">
+        Twice the size of our drink, for households that share and kitchens that serve by the spoon.
+      </p>
+      <a
+        appReveal="3"
+        routerLink="/trade"
+        [queryParams]="{ product: 'family' }"
+        fragment="enquiry"
+        class="btn-line mt-7"
+        >Enquire about family yoghurt</a
+      >
+    </div>
   </div>
 </section>
 
-<section class="grid md:grid-cols-2" aria-labelledby="cup-name">
-  <div
-    class="flex h-80 items-end justify-center pt-10 transition-colors motion-reduce:transition-none lg:h-[32rem]"
-    [class.bg-blush]="flavour() === 'strawberry'"
-    [class.bg-gold]="flavour() === 'vanilla'"
-    [class.bg-mist]="flavour() === 'plain'"
-  >
-    <app-product-art product="cup" [flavour]="flavour()" class="h-full max-h-80" />
-  </div>
-  <div class="flex flex-col items-start justify-center px-5 py-12 md:px-12 lg:px-20">
-    <h2 id="cup-name">Yoghurt cup</h2>
-    <p class="mt-3 text-2xl font-black text-brand">Single serve</p>
-    <p class="mt-4 max-w-prose">One portion with nothing left over, in three varieties.</p>
-    <fieldset class="mt-5">
-      <legend class="font-bold">Choose a variety to see its cup</legend>
-      <div class="mt-2 flex flex-wrap gap-2">
-        @for (option of flavours; track option.id) {
-          <label
-            class="flex min-h-12 cursor-pointer items-center rounded-full border-2 border-brand-deep px-5 font-bold has-checked:bg-brand-deep has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-brand-deep"
-          >
-            <input
-              type="radio"
-              name="flavour"
-              class="sr-only"
-              [value]="option.id"
-              [checked]="flavour() === option.id"
-              (change)="flavour.set(option.id)"
-            />
-            {{ option.name }}
-          </label>
-        }
-      </div>
-    </fieldset>
-    <a
-      routerLink="/trade"
-      [queryParams]="{ product: 'cup' }"
-      fragment="enquiry"
-      class="btn-line mt-7"
-      >Enquire about yoghurt cups</a
+<section id="cup" class="mt-3 px-3" aria-labelledby="cup-name">
+  <div class="grid items-center md:grid-cols-2">
+    <div
+      class="relative flex h-[26rem] items-end justify-center overflow-clip rounded-[2rem] pt-12 transition-colors duration-500 motion-reduce:transition-none lg:h-[40rem]"
+      [class.bg-blush]="flavour() === 'strawberry'"
+      [class.bg-gold]="flavour() === 'vanilla'"
+      [class.bg-brand]="flavour() === 'plain'"
     >
+      <app-flavour-bits [flavour]="flavour()" />
+      <app-product-art
+        product="cup"
+        [flavour]="flavour()"
+        class="pack-drift relative h-full max-h-72 lg:max-h-96"
+        style="--tilt: -4deg"
+      />
+    </div>
+    <div class="px-3 py-12 md:px-12 lg:px-20">
+      <h2 appReveal id="cup-name">Yoghurt cup</h2>
+      <p appReveal="1" class="mt-3 text-2xl font-black text-brand">Single serve</p>
+      <p appReveal="2" class="mt-4 max-w-prose">
+        One portion with nothing left over, in three varieties.
+      </p>
+      <fieldset class="mt-6">
+        <legend class="font-bold">Choose a variety to see its cup</legend>
+        <div class="mt-2 flex flex-wrap gap-2">
+          @for (option of flavours; track option.id) {
+            <label
+              class="flex min-h-12 cursor-pointer items-center rounded-full border-2 border-brand-deep px-5 font-bold transition-colors duration-200 hover:bg-mist has-checked:bg-brand-deep has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-brand-deep motion-reduce:transition-none"
+            >
+              <input
+                type="radio"
+                name="flavour"
+                class="sr-only"
+                [value]="option.id"
+                [checked]="flavour() === option.id"
+                (change)="flavour.set(option.id)"
+              />
+              {{ option.name }}
+            </label>
+          }
+        </div>
+      </fieldset>
+      <a
+        routerLink="/trade"
+        [queryParams]="{ product: 'cup' }"
+        fragment="enquiry"
+        class="btn-line mt-7"
+        >Enquire about yoghurt cups</a
+      >
+    </div>
   </div>
 </section>
 
-<section class="band on-dark bg-brand-deep py-16 text-white lg:py-20">
-  <div class="grid gap-8 lg:grid-cols-2 lg:gap-16">
-    <h2>Keeping it fresh is a shared job</h2>
-    <p class="max-w-prose text-xl leading-normal">
+<section class="band grid items-center gap-12 py-20 lg:grid-cols-2 lg:gap-20 lg:py-32">
+  <app-photo
+    appReveal
+    name="yoghurt-bowl"
+    alt="A bowl of thick plain yoghurt with a sprig of mint"
+    class="aspect-4/3 rounded-[2rem]"
+  />
+  <div>
+    <h2 appReveal>Keeping it fresh is a shared job</h2>
+    <p appReveal="1" class="mt-6 max-w-prose text-xl leading-normal">
       Careful handling doesn’t stop at our gate. We supply businesses with the chilled storage these
       products need, and we want every buyer to understand what they are getting and how to look
       after it.

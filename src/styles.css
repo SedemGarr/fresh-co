@@ -2,6 +2,7 @@
 @import '@fontsource/lato/700.css';
 @import '@fontsource/lato/900.css';
 @import 'tailwindcss';
+@import './motion.css';
 
 @theme {
   --font-sans: 'Lato', 'Carlito', 'Segoe UI', system-ui, sans-serif;
@@ -12,12 +13,13 @@
   --color-cream: #f8e7bd;
   --color-blush: #f6cdd2;
   --color-berry: #a8243f;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     color-scheme: light;
-    scroll-padding-top: 1.5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -31,15 +33,19 @@
   }
 
   h1 {
-    @apply text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] tracking-tight;
+    @apply text-[clamp(2.75rem,7vw,5.75rem)] leading-[0.98] tracking-tight;
   }
 
   h2 {
-    @apply text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[1.08] tracking-tight;
+    @apply text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.05] tracking-tight;
   }
 
   h3 {
     @apply text-xl leading-snug;
+  }
+
+  p {
+    @apply text-pretty;
   }
 
   :focus-visible {
@@ -56,8 +62,13 @@
   padding-inline: max(1.25rem, calc((100% - 75rem) / 2));
 }
 
+/* Rounded block set in slightly from the window edge. Put a .band inside it. */
+@utility panel {
+  @apply relative mx-3 overflow-clip rounded-[2rem];
+}
+
 @utility btn {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-6 py-2.5 font-bold transition-colors motion-reduce:transition-none;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-6 py-2.5 font-bold transition duration-200 active:scale-97 motion-reduce:transition-none;
 }
 
 @utility btn-solid {
@@ -69,5 +80,19 @@
 }
 
 @utility field {
-  @apply mt-1.5 block min-h-12 w-full rounded-lg border-2 border-brand/60 bg-white px-3.5 py-2.5 text-brand-deep aria-invalid:border-berry;
+  @apply mt-1.5 block min-h-12 w-full rounded-lg border-2 border-brand/60 bg-white px-3.5 py-2.5 text-brand-deep transition-colors hover:border-brand aria-invalid:border-berry;
+}
+
+/* Section headline split into lines that slide up from behind their own edge. */
+@utility line-rise {
+  @apply -mb-[0.15em] block overflow-clip pb-[0.15em];
+
+  & > span {
+    @apply block;
+  }
+}
+
+@utility cab-gold {
+  --cab: var(--color-gold);
+  --cab-shade: #b98b3c;
 }

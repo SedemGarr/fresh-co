@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -13,7 +14,7 @@ import { SiteHeader } from './layout/site-header';
     <a
       href="#main"
       (click)="skipToMain($event)"
-      class="btn-solid absolute top-2 left-2 z-10 -translate-y-20 focus:translate-y-0"
+      class="btn-solid fixed top-2 left-2 z-30 -translate-y-20 focus:translate-y-0"
       >Skip to content</a
     >
     <app-site-header />
@@ -27,6 +28,9 @@ export class App {
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   constructor() {
+    // Keep section links clear of the sticky header.
+    inject(ViewportScroller).setOffset([0, 72]);
+
     // Move focus to the new page so keyboard and screen-reader users land on it.
     // The first navigation is the page load itself, where focus should stay put.
     inject(Router)

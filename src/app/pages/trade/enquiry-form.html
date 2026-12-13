@@ -1,5 +1,5 @@
 @if (completed()) {
-  <div data-result tabindex="-1" class="rounded-2xl bg-white p-8 outline-none">
+  <div data-result tabindex="-1" class="enter rounded-2xl bg-mist p-8 outline-none">
     <h3 class="text-2xl">Your enquiry is complete, but it hasn’t been sent</h3>
     <p class="mt-3 max-w-prose">
       This is a sample website, so the form isn’t connected to anyone yet. Nothing you typed was
@@ -22,7 +22,9 @@
         [attr.aria-describedby]="error('business') ? 'business-error' : null"
       />
       @if (error('business'); as message) {
-        <p id="business-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+        <p id="business-error" animate.enter="drop-in" class="mt-1.5 font-bold text-berry">
+          {{ message }}
+        </p>
       }
     </div>
     <div>
@@ -38,7 +40,9 @@
         [attr.aria-describedby]="error('name') ? 'name-error' : null"
       />
       @if (error('name'); as message) {
-        <p id="name-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+        <p id="name-error" animate.enter="drop-in" class="mt-1.5 font-bold text-berry">
+          {{ message }}
+        </p>
       }
     </div>
     <div class="sm:col-span-2">
@@ -54,7 +58,9 @@
         [attr.aria-describedby]="error('email') ? 'email-error' : null"
       />
       @if (error('email'); as message) {
-        <p id="email-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+        <p id="email-error" animate.enter="drop-in" class="mt-1.5 font-bold text-berry">
+          {{ message }}
+        </p>
       }
     </div>
     <div>
@@ -73,7 +79,9 @@
         }
       </select>
       @if (error('type'); as message) {
-        <p id="type-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+        <p id="type-error" animate.enter="drop-in" class="mt-1.5 font-bold text-berry">
+          {{ message }}
+        </p>
       }
     </div>
     <div>
@@ -92,7 +100,9 @@
         }
       </select>
       @if (error('region'); as message) {
-        <p id="region-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+        <p id="region-error" animate.enter="drop-in" class="mt-1.5 font-bold text-berry">
+          {{ message }}
+        </p>
       }
     </div>
     <fieldset formGroupName="products" class="sm:col-span-2">

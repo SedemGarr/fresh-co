@@ -52,7 +52,11 @@
   @case ('cup') {
     <svg viewBox="0 0 180 200" class="block h-full w-full" focusable="false">
       <path d="M18 30h144l-18 152q-2 16-18 16H54q-16 0-18-16z" fill="#fff" />
-      <path d="M22.500 68h135L147 158H33z" [attr.fill]="colours().band" />
+      <path
+        d="M22.500 68h135L147 158H33z"
+        class="transition-[fill] duration-500"
+        [attr.fill]="colours().band"
+      />
       <text
         x="88"
         y="104"

@@ -122,4 +122,8 @@ export const PHOTO_CREDITS: readonly { readonly name: string; readonly url: stri
   { name: 'Eduardo Soares', url: 'https://unsplash.com/@eduschadesoares' },
   { name: 'Ifeoluwa B.', url: 'https://unsplash.com/@ife_' },
   { name: 'Pius Quainoo', url: 'https://unsplash.com/@pius2legit' },
+  { name: 'Eiliv Aceron', url: 'https://unsplash.com/@shootdelicious' },
+  { name: 'Dani Rendina', url: 'https://unsplash.com/@dani_r_photos' },
+  { name: 'Bennet', url: 'https://unsplash.com/@b_schulze' },
+  { name: 'Ninthgrid', url: 'https://unsplash.com/@ninthgrid_' },
 ];

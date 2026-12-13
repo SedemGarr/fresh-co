@@ -1,12 +1,14 @@
-import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FLAVOURS, Flavour } from '../../content/company';
+import { FlavourBits } from '../../shared/flavour-bits';
+import { Photo } from '../../shared/photo';
 import { ProductArt } from '../../shared/product-art';
+import { Reveal } from '../../shared/reveal';
 
 @Component({
   selector: 'app-products',
-  imports: [NgOptimizedImage, RouterLink, ProductArt],
+  imports: [RouterLink, ProductArt, FlavourBits, Photo, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './products.html',
 })

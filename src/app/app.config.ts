@@ -1,8 +1,33 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  Router,
+  ViewTransitionInfo,
+  provideRouter,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+  withViewTransitions,
+} from '@angular/router';
 
 import { routes } from './app.routes';
+import { providePhotos } from './shared/image-loader';
+
+/** Jumping to a section of the current page should not replay the page transition. */
+function skipWithinPage({ transition }: ViewTransitionInfo): void {
+  const router = inject(Router);
+  const target = router.currentNavigation()?.finalUrl;
+  if (
+    target &&
+    router.isActive(target, {
+      paths: 'exact',
+      matrixParams: 'exact',
+      fragment: 'ignored',
+      queryParams: 'ignored',
+    })
+  ) {
+    transition.skipTransition();
+  }
+}
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -11,7 +36,12 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: skipWithinPage,
+      }),
     ),
     provideClientHydration(withEventReplay()),
+    providePhotos(),
   ],
 };

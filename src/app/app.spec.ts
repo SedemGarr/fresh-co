@@ -34,7 +34,7 @@ describe('App', () => {
     await harness.navigateByUrl(url);
     const headings = page().querySelectorAll('h1');
     expect(headings.length).toBe(1);
-    expect(headings[0].textContent).toContain(heading);
+    expect(headings[0].textContent.replace(/\s+/g, ' ')).toContain(heading);
   });
 
   it('ticks the product named in the query string', async () => {

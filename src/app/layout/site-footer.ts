@@ -8,7 +8,7 @@ import { PHOTO_CREDITS } from '../content/company';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer
-      class="on-dark band grid gap-10 bg-brand-deep py-14 text-white md:grid-cols-[1.2fr_1fr_1.6fr]"
+      class="on-dark band mt-3 grid gap-10 rounded-t-[2rem] bg-brand-deep py-16 text-white md:grid-cols-[1.2fr_1fr_1.6fr]"
     >
       <div>
         <p class="text-2xl font-black">FreshCo Dairy</p>
@@ -22,7 +22,7 @@ import { PHOTO_CREDITS } from '../content/company';
           </li>
           <li><a routerLink="/about" class="inline-block py-1.5 hover:underline">About us</a></li>
           <li>
-            <a routerLink="/trade" class="inline-block py-1.5 hover:underline">Trade orders</a>
+            <a routerLink="/trade" class="inline-block py-1.5 hover:underline">Trade</a>
           </li>
         </ul>
       </nav>
