@@ -1,0 +1,110 @@
+<section class="grid bg-gold lg:grid-cols-2">
+  <div class="px-5 lg:pr-12 lg:pl-[max(1.25rem,calc((100vw-75rem)/2))] pt-10 pb-14 lg:py-24">
+    <h1 class="max-w-[16ch]">A Tema dairy that started with one yoghurt range</h1>
+  </div>
+  <div class="relative min-h-72 overflow-hidden">
+    <img
+      ngSrc="images/black-star-gate.webp"
+      fill
+      priority
+      sizes="(min-width: 64rem) 50vw, 100vw"
+      alt="Black Star Gate in Accra, under a blue sky"
+      class="object-cover object-top"
+    />
+  </div>
+</section>
+
+<section class="band grid gap-10 py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">
+  <div>
+    <h2>Our story</h2>
+    <div class="relative min-h-72 overflow-hidden mt-8 aspect-3/2 min-h-0! rounded-2xl">
+      <img
+        ngSrc="images/market.webp"
+        fill
+        sizes="(min-width: 75rem) 36rem, 100vw"
+        alt="Traders under colourful umbrellas at Obuasi market, Ghana"
+        class="object-cover"
+      />
+    </div>
+  </div>
+  <div class="max-w-prose space-y-5">
+    <p class="text-xl leading-normal">
+      In 2018 we supplied a narrow range of yoghurt to a handful of local retailers. Customers asked
+      for more, so we invested in a broader range and built relationships with chilled-transport
+      providers.
+    </p>
+    <p>
+      Growing changed the job. A yoghurt is only as good as the way it is handled after it leaves
+      the factory, so we now think about the whole journey: ingredients, production, storage,
+      transport and the fridge it ends up in.
+    </p>
+    <p>
+      Today about 68 people work at FreshCo. Our plant and head office are in Tema, and our sales
+      support team is in Accra.
+    </p>
+  </div>
+</section>
+
+<section class="on-dark grid text-white md:grid-cols-2">
+  <div class="bg-brand px-5 py-14 md:pr-12 md:pl-[max(1.25rem,calc((100vw-75rem)/2))] lg:py-20">
+    <h2>Our vision</h2>
+    <p class="mt-5 max-w-prose text-xl leading-normal">
+      To be a respected Ghanaian dairy brand associated with dependable freshness, responsible
+      manufacturing and customer trust.
+    </p>
+  </div>
+  <div
+    class="bg-brand-deep px-5 py-14 md:pr-[max(1.25rem,calc((100vw-75rem)/2))] md:pl-12 lg:py-20"
+  >
+    <h2>Our mission</h2>
+    <p class="mt-5 max-w-prose text-xl leading-normal">
+      To produce accessible, quality-minded dairy foods while building responsible sourcing,
+      professional production capabilities and reliable market relationships.
+    </p>
+  </div>
+</section>
+
+<section class="band py-16 lg:py-24">
+  <h2>What we hold ourselves to</h2>
+  <dl class="mt-8">
+    @for (value of values; track value.name) {
+      <div class="grid gap-x-16 gap-y-1 border-b border-brand/25 py-5 lg:grid-cols-2">
+        <dt class="text-2xl font-black">{{ value.name }}</dt>
+        <dd>{{ value.meaning }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<section class="band bg-mist py-16 lg:py-24">
+  <h2>Who leads FreshCo</h2>
+  <ul class="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    @for (officer of officers; track officer.name) {
+      <li>
+        <h3>{{ officer.name }}</h3>
+        <p class="mt-1 font-bold text-brand">{{ officer.title }}</p>
+        <p class="mt-2">{{ officer.remit }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="band bg-gold py-16 lg:py-24">
+  <h2>Where we go next</h2>
+  <div class="mt-8 grid gap-8 md:grid-cols-3 md:gap-10">
+    <div>
+      <h3>Product integrity first</h3>
+      <p class="mt-2">We will slow our growth if that is what it takes to protect our products.</p>
+    </div>
+    <div>
+      <h3>Careful growth</h3>
+      <p class="mt-2">
+        We take on new outlets when we understand what it takes to serve them properly.
+      </p>
+    </div>
+    <div>
+      <h3>Capable people</h3>
+      <p class="mt-2">Training our team counts for as much as finding new customers.</p>
+    </div>
+  </div>
+</section>

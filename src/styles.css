@@ -1,0 +1,73 @@
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import '@fontsource/lato/900.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Lato', 'Carlito', 'Segoe UI', system-ui, sans-serif;
+  --color-brand: #1d566a;
+  --color-brand-deep: #0f3a49;
+  --color-gold: #e4b866;
+  --color-mist: #f0f5f3;
+  --color-cream: #f8e7bd;
+  --color-blush: #f6cdd2;
+  --color-berry: #a8243f;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 1.5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-brand-deep antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-black text-balance;
+  }
+
+  h1 {
+    @apply text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] tracking-tight;
+  }
+
+  h2 {
+    @apply text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[1.08] tracking-tight;
+  }
+
+  h3 {
+    @apply text-xl leading-snug;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-deep);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: white;
+  }
+}
+
+@utility band {
+  padding-inline: max(1.25rem, calc((100% - 75rem) / 2));
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-6 py-2.5 font-bold transition-colors motion-reduce:transition-none;
+}
+
+@utility btn-solid {
+  @apply btn bg-brand-deep text-white hover:bg-brand;
+}
+
+@utility btn-line {
+  @apply btn border-2 border-brand-deep hover:bg-brand-deep hover:text-white;
+}
+
+@utility field {
+  @apply mt-1.5 block min-h-12 w-full rounded-lg border-2 border-brand/60 bg-white px-3.5 py-2.5 text-brand-deep aria-invalid:border-berry;
+}

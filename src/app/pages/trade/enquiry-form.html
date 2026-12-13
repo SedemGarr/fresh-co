@@ -1,0 +1,117 @@
+@if (completed()) {
+  <div data-result tabindex="-1" class="rounded-2xl bg-white p-8 outline-none">
+    <h3 class="text-2xl">Your enquiry is complete, but it hasn’t been sent</h3>
+    <p class="mt-3 max-w-prose">
+      This is a sample website, so the form isn’t connected to anyone yet. Nothing you typed was
+      sent or saved.
+    </p>
+    <button type="button" class="btn-line mt-6" (click)="startAgain()">Start again</button>
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="business" class="font-bold">Business name</label>
+      <input
+        id="business"
+        type="text"
+        formControlName="business"
+        autocomplete="organization"
+        required
+        class="field"
+        [attr.aria-invalid]="error('business') ? true : null"
+        [attr.aria-describedby]="error('business') ? 'business-error' : null"
+      />
+      @if (error('business'); as message) {
+        <p id="business-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+      }
+    </div>
+    <div>
+      <label for="name" class="font-bold">Your name</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        autocomplete="name"
+        required
+        class="field"
+        [attr.aria-invalid]="error('name') ? true : null"
+        [attr.aria-describedby]="error('name') ? 'name-error' : null"
+      />
+      @if (error('name'); as message) {
+        <p id="name-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+      }
+    </div>
+    <div class="sm:col-span-2">
+      <label for="email" class="font-bold">Email address</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        required
+        class="field"
+        [attr.aria-invalid]="error('email') ? true : null"
+        [attr.aria-describedby]="error('email') ? 'email-error' : null"
+      />
+      @if (error('email'); as message) {
+        <p id="email-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+      }
+    </div>
+    <div>
+      <label for="type" class="font-bold">Type of business</label>
+      <select
+        id="type"
+        formControlName="type"
+        required
+        class="field"
+        [attr.aria-invalid]="error('type') ? true : null"
+        [attr.aria-describedby]="error('type') ? 'type-error' : null"
+      >
+        <option value="" disabled>Choose one</option>
+        @for (option of customerTypes; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+      @if (error('type'); as message) {
+        <p id="type-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+      }
+    </div>
+    <div>
+      <label for="region" class="font-bold">Region</label>
+      <select
+        id="region"
+        formControlName="region"
+        required
+        class="field"
+        [attr.aria-invalid]="error('region') ? true : null"
+        [attr.aria-describedby]="error('region') ? 'region-error' : null"
+      >
+        <option value="" disabled>Choose one</option>
+        @for (option of regions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+      @if (error('region'); as message) {
+        <p id="region-error" class="mt-1.5 font-bold text-berry">{{ message }}</p>
+      }
+    </div>
+    <fieldset formGroupName="products" class="sm:col-span-2">
+      <legend class="font-bold">Products you are interested in (optional)</legend>
+      <div class="mt-1 flex flex-wrap gap-x-7">
+        @for (item of products; track item.id) {
+          <label class="flex min-h-11 cursor-pointer items-center gap-2.5">
+            <input type="checkbox" [formControlName]="item.id" class="size-5 accent-brand" />
+            {{ item.name }}
+          </label>
+        }
+      </div>
+    </fieldset>
+    <div class="sm:col-span-2">
+      <label for="message" class="font-bold">Anything else we should know? (optional)</label>
+      <textarea id="message" formControlName="message" rows="4" class="field"></textarea>
+    </div>
+    <div class="sm:col-span-2">
+      <button type="submit" class="btn-solid">Submit enquiry</button>
+    </div>
+  </form>
+}

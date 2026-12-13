@@ -1,0 +1,82 @@
+<section class="band overflow-hidden bg-gold pt-10 lg:pt-16">
+  <div class="grid items-end gap-10 lg:grid-cols-2">
+    <div class="lg:self-center lg:pb-16">
+      <h1>Stock FreshCo in your business</h1>
+      <p class="mt-5 max-w-[36rem] text-xl leading-normal">
+        We supply trade buyers who can keep our yoghurt chilled, across selected parts of three
+        regions.
+      </p>
+      <a routerLink="/trade" fragment="enquiry" class="btn-solid mt-8">Make an enquiry</a>
+    </div>
+    <app-delivery-art />
+  </div>
+</section>
+
+<section class="band on-dark bg-brand py-16 text-white lg:py-24">
+  <h2>From your order to your fridge</h2>
+  <ol class="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+    @for (step of steps; track step.name) {
+      <li class="border-t-4 border-gold pt-4">
+        <h3 class="text-2xl">{{ step.name }}</h3>
+        <p class="mt-1">{{ step.detail }}</p>
+      </li>
+    }
+  </ol>
+  <p class="mt-10 max-w-prose">
+    This is our working outline. We are still confirming the details of each step.
+  </p>
+</section>
+
+<div class="grid sm:grid-cols-2">
+  <div class="relative min-h-72 overflow-hidden lg:min-h-[26rem]">
+    <img
+      ngSrc="images/yoghurt-fridge.webp"
+      fill
+      sizes="(min-width: 64rem) 50vw, 100vw"
+      alt="Supermarket fridges stocked with yoghurt"
+      class="object-cover"
+    />
+  </div>
+  <div class="relative min-h-72 overflow-hidden lg:min-h-[26rem]">
+    <img
+      ngSrc="images/hotel-breakfast.webp"
+      fill
+      sizes="(min-width: 64rem) 50vw, 100vw"
+      alt="A hotel breakfast table with fruit, eggs, pastries, juice and coffee"
+      class="object-cover"
+    />
+  </div>
+</div>
+
+<section class="band grid gap-12 py-16 md:grid-cols-2 lg:gap-16 lg:py-24">
+  <div>
+    <h2>Who we supply</h2>
+    <ul class="mt-6 text-xl font-bold">
+      @for (type of customerTypes; track type) {
+        <li class="border-b border-brand/25 py-3">{{ type }}</li>
+      }
+    </ul>
+  </div>
+  <div>
+    <h2>Where we deliver</h2>
+    <ul class="mt-6 text-xl font-bold">
+      @for (region of regions; track region) {
+        <li class="border-b border-brand/25 py-3">{{ region }}</li>
+      }
+    </ul>
+    <p class="mt-4">We cover selected areas in each region, so tell us where you are.</p>
+  </div>
+</section>
+
+<section id="enquiry" class="band bg-mist py-16 lg:py-24" aria-labelledby="enquiry-title">
+  <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <div>
+      <h2 id="enquiry-title">Make an enquiry</h2>
+      <p class="mt-5 max-w-prose">
+        Tell us about your business and what you would like to stock. Fields are required unless
+        marked optional.
+      </p>
+    </div>
+    <app-enquiry-form [product]="product()" />
+  </div>
+</section>

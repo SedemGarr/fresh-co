@@ -1,0 +1,109 @@
+<section class="band relative overflow-hidden bg-gold">
+  <div class="grid items-end gap-10 lg:grid-cols-[1fr_1.1fr]">
+    <div class="pt-10 lg:self-center lg:py-20">
+      <h1>Freshness worth trusting</h1>
+      <p class="mt-6 max-w-[34rem] text-xl leading-normal">
+        Yoghurt drinks, family yoghurt and single-serve cups, made in Tema for the shops, hotels and
+        school kitchens that feed people every day.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a routerLink="/products" class="btn-solid">See our products</a>
+        <a routerLink="/trade" class="btn-line">Order for your business</a>
+      </div>
+    </div>
+    <div class="relative flex items-end justify-center pt-4">
+      <svg
+        viewBox="0 0 600 600"
+        class="absolute -top-10 left-1/2 w-[125%] max-w-none -translate-x-1/2"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="300" cy="300" r="250" fill="#f3d48a" />
+        <circle cx="300" cy="300" r="286" fill="none" stroke="#f3d48a" stroke-width="10" />
+      </svg>
+      <app-product-art product="cup" flavour="strawberry" class="relative z-1 -mr-[4%] w-[27%]" />
+      <app-product-art product="drink" class="relative w-[28%]" />
+      <app-product-art product="family" class="relative z-1 -ml-[5%] w-[43%]" />
+    </div>
+  </div>
+</section>
+
+<section class="on-dark grid bg-brand text-white lg:grid-cols-2">
+  <div class="px-5 lg:pr-12 lg:pl-[max(1.25rem,calc((100vw-75rem)/2))] py-16 lg:py-24">
+    <h2 class="max-w-[22ch]">Fresh should be something you can expect, not a slogan on a pack</h2>
+    <dl class="mt-12 grid gap-8 sm:grid-cols-3">
+      <div class="flex flex-col-reverse justify-end">
+        <dt>the year we started, with one small yoghurt range</dt>
+        <dd class="text-6xl font-black">2018</dd>
+      </div>
+      <div class="flex flex-col-reverse justify-end">
+        <dt>people, approximately, across the company</dt>
+        <dd class="text-6xl font-black">68</dd>
+      </div>
+      <div class="flex flex-col-reverse justify-end">
+        <dt>regions we deliver to in part: Greater Accra, Eastern and Central</dt>
+        <dd class="text-6xl font-black">3</dd>
+      </div>
+    </dl>
+  </div>
+  <div class="relative min-h-72 overflow-hidden">
+    <img
+      ngSrc="images/strawberry-yoghurt.webp"
+      fill
+      sizes="(min-width: 64rem) 50vw, 100vw"
+      alt="A glass jar of yoghurt topped with sliced strawberries"
+      class="object-cover"
+    />
+  </div>
+</section>
+
+<section class="band py-16 lg:py-24">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2>What we make</h2>
+    <a routerLink="/products" class="py-2 font-bold underline decoration-2 underline-offset-4"
+      >Sizes, flavours and storage</a
+    >
+  </div>
+  <ul class="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3">
+    @for (product of products; track product.id) {
+      <li>
+        <div
+          class="flex h-72 items-end justify-center overflow-hidden rounded-2xl pt-8"
+          [class.bg-cream]="product.id === 'drink'"
+          [class.bg-gold]="product.id === 'family'"
+          [class.bg-blush]="product.id === 'cup'"
+        >
+          <app-product-art
+            [product]="product.id"
+            flavour="strawberry"
+            [class.h-64]="product.id === 'drink'"
+            [class.h-48]="product.id === 'family'"
+            [class.h-44]="product.id === 'cup'"
+          />
+        </div>
+        <h3 class="mt-5">{{ product.name }}</h3>
+        <p class="font-bold text-brand">{{ product.size }}</p>
+        <p class="mt-1">{{ product.summary }}</p>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="band bg-mist py-16 lg:py-24">
+  <div class="grid items-center gap-12 lg:grid-cols-2">
+    <div>
+      <h2>Chilled supply for trade buyers</h2>
+      <p class="mt-5 max-w-prose">
+        We sell to businesses that can keep our products cold. Deliveries travel on our own chilled
+        vehicles and with logistics partners.
+      </p>
+      <ul class="mt-6 text-2xl font-black">
+        @for (type of customerTypes; track type) {
+          <li class="border-b border-brand/25 py-2.5">{{ type }}</li>
+        }
+      </ul>
+      <a routerLink="/trade" class="btn-solid mt-8">How trade orders work</a>
+    </div>
+    <app-delivery-art />
+  </div>
+</section>
